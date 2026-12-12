@@ -1,8 +1,9 @@
 FROM node:22-alpine
+RUN apk add --no-cache su-exec
 WORKDIR /app
 COPY --chown=node:node . .
-RUN mkdir -p /data && chown node:node /data
-USER node
 ENV PORT=3000
 EXPOSE 3000
-CMD ["node", "server.js"]
+
+# A runtime volume replaces the image directory. Set its owner before starting Node.
+CMD ["sh", "-ec", "mkdir -p /data && chown node:node /data && exec su-exec node:node node server.js"]
