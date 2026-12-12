@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1727">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="یک اتاق کارآگاهی دونفره در پرونده ۰۰۷">
+  <title>پرونده ۰۰۷ · مرکز نظارت</title>
+  <link rel="stylesheet" href="/control-room.css?v=rc1">
+  <script defer src="/foley.js?v=5025"></script>
+  <script defer src="/voice.js?v=5025"></script>
+  <script defer src="/control-room.js?v=rc1"></script>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><script defer src="/pwa.js?v=rc1"></script></head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="بازگشت به پرونده ۰۰۷"><span class="brand-mark">007</span><span><b>RACCOON PROTOCOL</b><small>CASE FILE · CONTROL ROOM</small></span></a>
+      <div class="mast-actions"><span class="private-label"><i></i> اتاق خصوصی دونفره</span><button class="icon-btn" id="sound-toggle" type="button" aria-pressed="false">♪ صدا خاموش</button></div>
+    </header>
+
+    <section id="lobby-screen" class="lobby-card">
+      <div class="lobby-copy">
+        <div class="eyebrow">A TWO-PLAYER ADVENTURE</div>
+        <h1>مرکز نظارت</h1>
+        <details class="how-to-play"><summary>راهنمای سریع دو نفره</summary>
+          <ol><li>یک نفر اتاق می‌سازد و لینک دعوت را کپی می‌کند.</li>
+          <li>نفر دوم لینک را روی دستگاه خودش باز می‌کند.</li>
+          <li>هر نفر مدارک خصوصی خودش را می‌خواند و فقط با انتخاب خودش به اشتراک می‌گذارد.</li>
+          <li>از چت یا تماس صوتی برای هماهنگی استفاده کنید؛ راهنما هم مرحله‌ای است.</li></ol>
+        </details>
+        <p>یه اتاق، دو نگاه و چندتا وسیله که احتمالاً نباید دستکاری می‌شدن. اتاق رو بساز و کد دعوت رو برای همدستت بفرست.</p>
+        <div class="lobby-raccoon"><img src="/assets/11-whisper.webp" alt="راکون آبی در حال پچ‌پچ"><span>موهیهیهی... من فقط ناظر بی‌طرفم. تقریباً.</span></div>
+      </div>
+      <div class="lobby-actions">
+        <form id="create-form" class="form-card">
+          <h2>ساخت اتاق خصوصی</h2>
+          <label for="create-name">اسم یا لقب تو</label>
+          <input id="create-name" maxlength="24" autocomplete="nickname" placeholder="مثلاً کارآگاه آبی">
+          <button class="primary-btn" type="submit">ساخت اتاق و گرفتن کد دعوت</button>
+        </form>
+        <div class="join-divider"><span>یا</span></div>
+        <form id="join-form" class="form-card">
+          <h2>ورود با کد دعوت</h2>
+          <label for="join-name">اسم یا لقب تو</label>
+          <input id="join-name" maxlength="24" autocomplete="nickname" placeholder="مثلاً همدست">
+          <label for="join-code">کد اتاق</label>
+          <input id="join-code" class="code-input" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="کد ۷ یا ۱۲ رقمی">
+          <button class="secondary-btn" type="submit">ورود به اتاق همدست</button>
+        </form>
+        <p class="lobby-error" id="lobby-error" role="alert" hidden></p>
+        <p class="lobby-foot">برای تجربه دونفره، هر نفر باید از دستگاه و مرورگر خودش وارد بشه. تماس صوتی به HTTPS و اجازه میکروفون نیاز داره.</p>
+      </div>
+    </section>
+
+    <section id="game-screen" hidden>
+      <header class="room-header">
+        <div><div class="eyebrow">LEVEL 01 · VERTICAL SLICE</div><h1>مرکز نظارت</h1>
+        <details class="how-to-play"><summary>راهنمای سریع دو نفره</summary>
+          <ol><li>یک نفر اتاق می‌سازد و لینک دعوت را کپی می‌کند.</li>
+          <li>نفر دوم لینک را روی دستگاه خودش باز می‌کند.</li>
+          <li>هر نفر مدارک خصوصی خودش را می‌خواند و فقط با انتخاب خودش به اشتراک می‌گذارد.</li>
+          <li>از چت یا تماس صوتی برای هماهنگی استفاده کنید؛ راهنما هم مرحله‌ای است.</li></ol>
+        </details><p>همه‌چیز رو بررسی کن؛ بعضی جزئیات فقط برای تو قابل دیدنن.</p></div>
+        <div class="room-meta"><div class="room-code"><span>کد دعوت</span><bdi id="room-code">———————</bdi><button id="copy-invite" type="button" class="small-btn">کپی لینک</button></div><div class="players" id="players-status"></div></div>
+      </header>
+
+      <div class="progress-track" aria-label="پیشرفت مرحله"><span class="step active" id="step-explore"><i>۱</i> کاوش</span><span class="track-line"></span><span class="step" id="step-coop"><i>۲</i> هماهنگی</span><span class="track-line"></span><span class="step" id="step-reveal"><i>۳</i> کشف</span></div>
+
+      <div class="game-layout">
+        <section class="scene-column panel">
+          <div class="panel-title"><div><b>نمای محیط</b><small>کاوش آزاد · دو نگاه مستقل</small></div><span class="scene-state" id="scene-state">در حال کاوش</span></div>
+          <div class="camera-toolbar" role="group" aria-label="کنترل دوربین">
+            <button type="button" data-camera="wide" class="camera-btn active" aria-pressed="true">نمای کامل</button>
+            <button type="button" data-camera="explore" class="camera-btn" aria-pressed="false">کاوش</button>
+            <button type="button" data-camera="inspect" class="camera-btn" aria-pressed="false">نمای نزدیک</button>
+            <button type="button" id="camera-reset" class="camera-btn ghost">بازنشانی</button>
+          </div>
+          <div class="scene-frame" id="scene-frame" aria-label="اتاق کارآگاهی تعاملی">
+            <div class="scene-world" id="scene-world">
+              <img class="room-art" src="/assets/room-control.webp" width="883" height="439" alt="اتاق کنترل با میز چوبی، نمایشگرها، چراغ سبز، کتاب‌ها، قفسه‌ها و کره جغرافیا" draggable="false">
+              <div class="scene-glow lamp-glow" id="lamp-glow" aria-hidden="true"></div>
+              <div class="scene-glow monitor-glow" id="monitor-glow" aria-hidden="true"></div>
+              <div class="globe-mark" id="globe-mark" aria-hidden="true">✦</div>
+              <div id="hotspots" class="hotspots">
+                <button class="hotspot" data-object="monitors" style="--x:23%;--y:20%" aria-label="بررسی نمایشگرها">۰۱</button>
+                <button class="hotspot" data-object="lamp" style="--x:34%;--y:43%" aria-label="بررسی چراغ مطالعه">۰۲</button>
+                <button class="hotspot" data-object="books" style="--x:22%;--y:62%" aria-label="بررسی کتاب‌ها">۰۳</button>
+                <button class="hotspot" data-object="documents" style="--x:50%;--y:66%" aria-label="بررسی برگه‌های روی میز">۰۴</button>
+                <button class="hotspot" data-object="box" style="--x:68%;--y:63%" aria-label="بررسی جعبه فلزی">۰۵</button>
+                <button class="hotspot" data-object="globe" style="--x:94%;--y:42%" aria-label="بررسی کره جغرافیا">۰۶</button>
+                <button class="hotspot" data-object="shelves" style="--x:72%;--y:28%" aria-label="بررسی قفسه پرونده‌ها">۰۷</button>
+                <button class="hotspot" data-object="drawers" style="--x:49%;--y:86%" aria-label="بررسی کشوی میز">۰۸</button>
+              </div>
+            </div>
+          </div>
+          <div class="scene-caption"><span>نقاط آبی رو برای بررسی انتخاب کن؛ دوربین فقط روی دستگاه خودت حرکت می‌کنه.</span><span id="camera-label">نمای کامل · ۱×</span></div>
+          <div class="object-grid" id="object-grid" aria-label="فهرست اشیای اتاق">
+            <button data-object="monitors">نمایشگرها</button><button data-object="lamp">چراغ مطالعه</button><button data-object="books">کتاب‌ها</button><button data-object="documents">برگه‌ها</button><button data-object="box">جعبه فلزی</button><button data-object="globe">کره جغرافیا</button><button data-object="shelves">قفسه پرونده‌ها</button><button data-object="drawers">کشوی میز</button>
+          </div>
+        </section>
+
+        <aside class="side-column">
+          <section class="panel inspect-card">
+            <div class="panel-title"><div><b id="object-title">یک شیء رو انتخاب کن</b><small id="object-type">کاوش محیط</small></div><span class="object-number" id="object-number">—</span></div>
+            <p id="object-description" class="object-description">روی یکی از نقاط آبی تصویر یا اسم یک شیء بزن تا از نزدیک بررسیش کنیم.</p>
+            <div class="object-status" id="object-status" aria-live="polite">هنوز چیزی بررسی نشده.</div>
+            <div class="button-row"><button id="inspect-object" class="primary-btn" type="button" disabled>بررسی دقیق</button><button id="mark-object" class="secondary-btn" type="button" disabled>📍 علامت برای همدست</button></div>
+            <div class="button-row compact"><button id="toggle-object" class="quiet-btn" type="button" hidden></button><button id="share-clue" class="quiet-btn" type="button" hidden>↗ اشتراک سرنخ</button><button id="trace-read" class="quiet-btn" type="button" hidden>بررسی داخل محفظه</button><button id="trace-step" class="primary-btn" type="button" hidden>آزمایش این شیء</button></div>
+            <div id="drawer-lab" class="drawer-lab" hidden>
+              <div class="drawer-heading"><b>نمای نزدیک کشو</b><small>برای کشیدن، جلوی کشو رو بالا بکش تا باز بشه؛ برای بستن به پایین برگردون.</small></div>
+              <div class="drawer-viewport" id="drawer-viewport" role="group" aria-label="کشوی میز؛ برای باز کردن بکشید">
+                <div class="drawer-interior"><span id="drawer-reward" hidden>✦ نشان کوچک نقره‌ای</span></div>
+                <img id="drawer-front" src="/assets/control-drawer-front.png" alt="نمای نزدیک جلوی کشوی چوبی میز" draggable="false">
+              </div>
+              <input id="drawer-range" type="range" min="0" max="100" value="0" aria-label="میزان باز بودن کشو">
+              <div class="drawer-feedback" id="drawer-feedback">کشو فعلاً قفله.</div>
+            </div>
+          </section>
+
+          <section class="panel puzzle-card" id="puzzle-card">
+            <div class="panel-title"><div><b>مکانیزم دو نشانگر</b><small>هر نفر یک کنترل مستقل داره</small></div><span class="lock-icon" id="lock-icon">◇</span></div>
+            <div class="clue-card" id="private-clue"><b>سرنخ شخصی تو</b><p>هنوز کشف نشده؛ محیط رو با دقت بگرد.</p></div>
+            <div class="clue-share-card" id="partner-clue" hidden></div>
+            <div class="dial-pair" dir="ltr">
+              <div class="dial"><span>نشانگر چپ</span><b id="dial-left">۰</b><small id="dial-left-owner">کنترل A</small></div>
+              <div class="dial-connector">↔</div>
+              <div class="dial"><span>نشانگر راست</span><b id="dial-right">۰</b><small id="dial-right-owner">کنترل B</small></div>
+            </div>
+            <label class="dial-label" for="dial-control" id="dial-label">تنظیم نشانگر تو</label>
+            <input id="dial-control" type="range" min="0" max="5" step="1" value="0" disabled>
+            <div class="dial-scale"><span>۰</span><span>۱</span><span>۲</span><span>۳</span><span>۴</span><span>۵</span></div>
+            <div class="confirm-status" id="confirm-status"><span>تو: منتظر</span><span>همدست: منتظر</span></div>
+            <button id="confirm-dial" type="button" class="primary-btn full" disabled>ثبت تنظیم من</button>
+            <div class="hint-box"><button id="hint-next" type="button" class="quiet-btn" disabled>راهنمای دور</button><p id="hint-text" hidden></p></div>
+            <p class="attempt-note" id="attempt-note" hidden>این ترکیب درست نبود؛ بدون جریمه دوباره امتحان کنین.</p>
+            <div class="reveal-card" id="reveal-card" hidden><div class="reveal-spark">✦</div><b>محفظه باز شد</b><p id="reveal-text"></p><button id="replay-room" class="quiet-btn" type="button" hidden>شروع دوباره از ابتدا</button></div>
+          </section>
+
+          <section class="panel trace-card" id="trace-card" hidden>
+            <div class="panel-title"><div><b>ردّ تازه</b><small>کشف اختیاری؛ بدون محدودیت زمانی</small></div><span class="object-number" id="trace-progress">۰ / ۴</span></div>
+            <p id="trace-status" aria-live="polite"></p>
+            <div class="clue-card" id="trace-clue" hidden></div>
+            <div class="clue-share-card" id="trace-partner" hidden></div>
+            <div class="button-row compact"><button id="trace-share" class="quiet-btn" hidden>اشتراک مدرک</button><button id="trace-hint" class="quiet-btn" hidden>راهنمای دور</button></div>
+            <p id="trace-hint-text" hidden></p>
+            <div class="reveal-card" id="trace-reward" hidden><b>کشف مشترک</b><p id="trace-reward-text"></p></div>
+          </section>
+          <section class="panel raccoon-card">
+            <img id="raccoon-face" src="/assets/11-whisper.webp" alt="راکون آبیِ بازیگوش">
+            <div><b>راکون</b><p id="raccoon-line" aria-live="polite">شیش... این اتاق یه چیزی رو قایم کرده. موهیهیهی.</p></div>
+          </section>
+
+          <section class="panel notebook-card">
+            <div class="panel-title"><div><b>یادداشت خصوصی</b><small>فقط خودت می‌بینیش؛ سرنخ‌ها جداگانه قابل اشتراک‌اند</small></div></div>
+            <textarea id="private-note" maxlength="600" rows="3" placeholder="هر چیزی که می‌خوای برای خودت نگه داری..."></textarea>
+            <div class="button-row"><button id="save-note" class="quiet-btn" type="button">ذخیره یادداشت</button><span id="note-status" class="tiny-status"></span></div>
+            <div id="shared-clues" class="shared-clues"></div>
+          </section>
+
+          <section class="panel chat-card">
+            <div class="panel-title"><div><b>گفت‌وگوی کارآگاه‌ها</b><small>برای هماهنگی سرنخ‌ها</small></div><span class="chat-count" id="chat-count">۰</span></div>
+            <div id="chat-log" class="chat-log" aria-live="polite"></div>
+            <form id="chat-form" class="chat-form"><input id="chat-input" maxlength="240" placeholder="به همدستت پیام بده..." autocomplete="off"><button type="submit" aria-label="ارسال پیام">➤</button></form>
+          </section>
+
+          <section class="panel voice-card"><div class="panel-title"><div><b>تماس صوتی</b><small>اختیاری · برای صحبت مستقیم</small></div></div><div id="room-voice"></div><p class="voice-note">تماس صوتی به HTTPS، مرورگر سازگار و اجازه میکروفون نیاز داره. چت همیشه جایگزین در دسترسه.</p></section>
+        </aside>
+      </div>
+      <footer class="game-footer"><span id="connection-status" role="status">در حال اتصال...</span><button id="leave-room" class="quiet-btn" type="button">خروج از اتاق</button></footer>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

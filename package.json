@@ -1,0 +1,34 @@
+{
+  "name": "raccoon-protocol",
+  "version": "5.0.0-rc.1",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js",
+    "build": "node worker/build.mjs",
+    "dev": "node server.js",
+    "test:board": "node test-board.js",
+    "test:tandem": "node test-tandem.js",
+    "test:alternate": "node test-alternate.js",
+    "test:director": "node test-director.js",
+    "test:voice": "node test-voice.js",
+    "test:hall-art": "node test-hall-art.js",
+    "test:scene-play": "node test-scene-play.js",
+    "test:story-journal": "node test-story-journal.js",
+    "test:echo": "node test-echo.js",
+    "test:film": "node test-film.js",
+    "test:tray": "node test-tray.js",
+    "test:art-baseline": "node test-art-baseline.js",
+    "test:control-room": "node test-control-room.js",
+    "test:control-room-ui-static": "node test-control-room-ui-static.js",
+    "test:control-room-worker": "node test-control-room-worker.js",
+    "test:control-trace": "node test-control-trace.js",
+    "start:persistent": "node scripts/start-persistent.js",
+    "test:live-server": "node test-live-server.js",
+    "test:release": "node test-release.js",
+    "deploy:worker": "npm run build && npx wrangler deploy"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

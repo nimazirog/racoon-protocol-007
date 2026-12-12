@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const {hallPropPosition}=require('./hunt');
+const {boardView}=require('./collaboration');
+const old={items:[{id:'a',room:'ورودی عمارت',object:'0',x:84,y:60},{id:'b',room:'ورودی عمارت',object:'5',x:42,y:23},{id:'c',room:'other',object:'5',x:42,y:23},{id:'d',title:'note'}],links:[],next:5};
+const mapped=boardView({board:old});
+assert.deepEqual([mapped.items[0].x,mapped.items[0].y],hallPropPosition('0'));
+assert.deepEqual([mapped.items[1].x,mapped.items[1].y],hallPropPosition('5'));
+assert.deepEqual(mapped.items.slice(2),old.items.slice(2));
+assert.equal(old.items[1].x,42);assert.equal(old.items[0].y,60);
+assert.equal(hallPropPosition('constructor'),null);
+assert.deepEqual(boardView({}),{items:[],links:[],next:1});
+console.log('PASS legacy board coordinates, untouched notes and other rooms, immutable source');

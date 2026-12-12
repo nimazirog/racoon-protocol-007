@@ -1,0 +1,20 @@
+{
+  "source": "5.0.0-beta.21",
+  "policy": "Exact baseline images; update hashes only after owner approves an actual same-size visual comparison.",
+  "sha256": {
+    "room-cinema.webp": "32d6372d4dcf5f025f1db1a5687519e74cad83d7e77ed29f6032eb7a41bcf68e",
+    "room-control.webp": "f8cfb0a111ed486f7101b5c7841efe46c4c8095156e3e76b1e84bd7607f35103",
+    "room-final.webp": "d526ede13f653df80d7b36ed0642d183653adae4fecc92b292dbc06b8cc20fae",
+    "room-hall-base-layer.webp": "23932851bcec4a6bd31d1c3ab50735aa4b556067974e571955df7d671c8f69e5",
+    "room-hall-prop-0.webp": "f6d70438ef1438b9d175ec89b9003017c0571f15769d3506d643db2913bba268",
+    "room-hall-prop-5.webp": "62975c8b47d629383655cfdcb17da52fcb2363277f4bf1aab459633db0d2bcc9",
+    "room-hall-prop-6.webp": "747b046e4d0d814d3da20ca8a0ada25fff8dbc780a0722c4efcad18a08743dd9",
+    "room-hall-prop-7.webp": "cd92447364e00cbc2451782028c45ce12830030fb52bf6a7f4271ad356962f8f",
+    "room-hall-prop-layer.webp": "b892149dc19075a0d54860a3c8ac5ae57639f36fcfe87d601d2abdd011bd9184",
+    "room-hall.webp": "419231a0b4fc05040cff7af87b5e325fe0c9bfed0297d657ee5cfacda9c7772c",
+    "room-hideout.webp": "1138317d2a9bf2adb4add45b15cc1dd89a24b0bf43c40a55bd86b3f7a1a5f814",
+    "room-kitchen.webp": "6dfce4141d1bba31631d7bd07c2aafdaf0b885265d8ee26e05c77a6d838fcbb8",
+    "room-lab.webp": "52fc5cac098b2aaafbddca3d8ffd88e32fff22235efd115bd54d2e15b0002131",
+    "room-vault.webp": "f54b235348f299abffc0d0776771b115ed004466b9d838f7897e10c17908cd25"
+  }
+}

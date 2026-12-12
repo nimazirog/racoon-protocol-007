@@ -1,0 +1,13 @@
+services:
+  raccoon-protocol:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      DATA_FILE: "/data/rooms.json"
+    volumes:
+      - raccoon-data:/data
+volumes:
+  raccoon-data:
