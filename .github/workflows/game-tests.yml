@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Build deployment assets
+        run: npm run build
       - name: Run game regression tests
         shell: bash
         run: |
@@ -24,5 +26,3 @@ jobs:
           while IFS= read -r script; do
             npm run "$script"
           done < "$RUNNER_TEMP/raccoon-tests"
-      - name: Build deployment assets
-        run: npm run build
