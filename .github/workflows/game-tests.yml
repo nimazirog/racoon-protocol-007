@@ -82,10 +82,13 @@ jobs:
               expect(host.locator('#voice-start')).to_be_visible()
               expect(guest.locator('#voice-start')).to_be_visible()
 
+              for page in (host, guest):
+                  page.locator('[data-panel="messages"]').click()
               host.locator('#msg').fill('QA chat delivery')
               host.locator('#msg').press('Enter')
               expect(guest.locator('#chat')).to_contain_text('QA chat delivery')
               guest.reload()
+              guest.locator('[data-panel="messages"]').click()
               expect(guest.locator('#chat')).to_contain_text('QA chat delivery')
 
               host.locator('#voice-start').click()
