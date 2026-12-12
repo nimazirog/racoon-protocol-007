@@ -1,0 +1,28 @@
+name: Game tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run game regression tests
+        shell: bash
+        run: |
+          node -p "Object.keys(require('./package.json').scripts).filter(name => /^test(:|$)/.test(name)).join('\n')" > "$RUNNER_TEMP/raccoon-tests"
+          while IFS= read -r script; do
+            npm run "$script"
+          done < "$RUNNER_TEMP/raccoon-tests"
+      - name: Build deployment assets
+        run: npm run build
