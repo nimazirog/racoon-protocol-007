@@ -26,3 +26,79 @@ jobs:
           while IFS= read -r script; do
             npm run "$script"
           done < "$RUNNER_TEMP/raccoon-tests"
+
+  mobile-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up browser checks
+        run: |
+          python -m pip install playwright==1.57.0
+          if ! command -v google-chrome >/dev/null; then
+            python -m playwright install --with-deps chromium
+          fi
+      - name: Test two mobile sessions and synthetic microphone
+        shell: bash
+        run: |
+          DATA_FILE="$RUNNER_TEMP/raccoon-browser/rooms.json" PORT=3000 node server.js &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --silent --fail --retry 10 --retry-connrefused --retry-delay 1 http://localhost:3000/health >/dev/null
+          python - <<'PY'
+          import re
+          import shutil
+          from playwright.sync_api import expect, sync_playwright
+
+          base = 'http://localhost:3000'
+          with sync_playwright() as p:
+              browser = p.chromium.launch(
+                  executable_path=shutil.which('google-chrome'),
+                  args=['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'],
+              )
+              host_context = browser.new_context(**p.devices['Pixel 7'], permissions=['microphone', 'clipboard-read', 'clipboard-write'])
+              guest_context = browser.new_context(**p.devices['iPhone 13'], permissions=['microphone'])
+              host, guest = host_context.new_page(), guest_context.new_page()
+              for page in (host, guest):
+                  page.set_default_timeout(12000)
+
+              host.goto(base)
+              host.locator('#next').click()
+              host.locator('#next').click()
+              host.locator('#name').fill('QA Host')
+              host.locator('#create').click()
+              host.locator('#copy').click()
+              invite = host.evaluate('navigator.clipboard.readText()')
+              assert invite.startswith(base + '/?room='), 'The invitation was not copied'
+              guest.goto(invite)
+              guest.locator('#name').fill('QA Guest')
+              guest.locator('#join').click()
+              expect(host.locator('#voice-start')).to_be_visible()
+              expect(guest.locator('#voice-start')).to_be_visible()
+
+              host.locator('#msg').fill('QA chat delivery')
+              host.locator('#msg').press('Enter')
+              expect(guest.locator('#chat')).to_contain_text('QA chat delivery')
+              guest.reload()
+              expect(guest.locator('#chat')).to_contain_text('QA chat delivery')
+
+              host.locator('#voice-start').click()
+              expect(guest.locator('#voice-start')).to_have_text('قبول تماس')
+              guest.locator('#voice-start').click()
+              for page in (host, guest):
+                  expect(page.locator('.voice-label')).to_have_text(re.compile('تماس وصله'), timeout=25000)
+              host.locator('#voice-mute').click()
+              expect(host.locator('#voice-mute')).to_have_attribute('aria-pressed', 'true')
+              host.locator('#voice-mute').click()
+              expect(host.locator('#voice-mute')).to_have_attribute('aria-pressed', 'false')
+              guest.locator('#voice-end').click()
+              for page in (host, guest):
+                  expect(page.locator('#voice-start')).to_have_text('شروع تماس')
+              print('PASS: mobile browser layouts, copied invitation, chat, reload, WebRTC connect, mute, unmute and hangup')
+          PY
